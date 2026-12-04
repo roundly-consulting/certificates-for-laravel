@@ -526,9 +526,10 @@ it('matches the alerts contract fixture', function (): void {
             'one-day' => [CertificateStatus::Issued, 1],
             'today' => [CertificateStatus::Issued, 0],
             'lapsed' => [CertificateStatus::Issued, -2],
+            // Distinct expiries: the registry orders by expires_at alone, and engines break ties differently.
             'expired' => [CertificateStatus::Expired, 40],
-            'failed' => [CertificateStatus::Failed, 40],
-            'revoked' => [CertificateStatus::Revoked, 40],
+            'failed' => [CertificateStatus::Failed, 41],
+            'revoked' => [CertificateStatus::Revoked, 42],
             'no-expiry' => [CertificateStatus::Issued, null],
             'pending' => [CertificateStatus::Pending, 5],
             'renewing-lapsed' => [CertificateStatus::Renewing, -1],

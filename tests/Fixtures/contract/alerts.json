@@ -38,12 +38,12 @@
         },
         "failed": {
             "status": "failed",
-            "expires_in_days": 40,
+            "expires_in_days": 41,
             "plus_hours": 3
         },
         "revoked": {
             "status": "revoked",
-            "expires_in_days": 40,
+            "expires_in_days": 42,
             "plus_hours": 3
         },
         "no-expiry": {
@@ -178,8 +178,8 @@
                 "domain": "failed.example.com",
                 "driver": "array",
                 "status": "failed",
-                "days_until_expiry": 40,
-                "expires_at": "2026-11-11T11:00:00+00:00",
+                "days_until_expiry": 41,
+                "expires_at": "2026-11-12T11:00:00+00:00",
                 "band": "critical"
             }
         },
@@ -193,8 +193,8 @@
                 "domain": "revoked.example.com",
                 "driver": "array",
                 "status": "revoked",
-                "days_until_expiry": 40,
-                "expires_at": "2026-11-11T11:00:00+00:00",
+                "days_until_expiry": 42,
+                "expires_at": "2026-11-13T11:00:00+00:00",
                 "band": "critical"
             }
         },
@@ -381,8 +381,8 @@
                 "domain": "failed.example.com",
                 "driver": "array",
                 "status": "failed",
-                "days_until_expiry": 40,
-                "expires_at": "2026-11-11T11:00:00+00:00",
+                "days_until_expiry": 41,
+                "expires_at": "2026-11-12T11:00:00+00:00",
                 "band": "critical"
             }
         },
@@ -396,8 +396,8 @@
                 "domain": "revoked.example.com",
                 "driver": "array",
                 "status": "revoked",
-                "days_until_expiry": 40,
-                "expires_at": "2026-11-11T11:00:00+00:00",
+                "days_until_expiry": 42,
+                "expires_at": "2026-11-13T11:00:00+00:00",
                 "band": "critical"
             }
         },
@@ -538,8 +538,8 @@
                         "domain": "failed.example.com",
                         "driver": "array",
                         "status": "failed",
-                        "days_until_expiry": 40,
-                        "expires_at": "2026-11-11T11:00:00+00:00",
+                        "days_until_expiry": 41,
+                        "expires_at": "2026-11-12T11:00:00+00:00",
                         "band": "critical"
                     }
                 ]
@@ -612,8 +612,8 @@
                         "domain": "failed.example.com",
                         "driver": "array",
                         "status": "failed",
-                        "days_until_expiry": 40,
-                        "expires_at": "2026-11-11T11:00:00+00:00",
+                        "days_until_expiry": 41,
+                        "expires_at": "2026-11-12T11:00:00+00:00",
                         "band": "critical"
                     }
                 ]
