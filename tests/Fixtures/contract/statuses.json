@@ -1,0 +1,94 @@
+{
+    "statuses": [
+        {
+            "value": "pending",
+            "label": "Pending",
+            "label_sk": "Čakajúci",
+            "color": "amber",
+            "active": false,
+            "terminal": false,
+            "transitions": [
+                "requested"
+            ]
+        },
+        {
+            "value": "requested",
+            "label": "Requested",
+            "label_sk": "Vyžiadaný",
+            "color": "amber",
+            "active": false,
+            "terminal": false,
+            "transitions": [
+                "issued",
+                "failed"
+            ]
+        },
+        {
+            "value": "issued",
+            "label": "Issued",
+            "label_sk": "Vydaný",
+            "color": "green",
+            "active": true,
+            "terminal": false,
+            "transitions": [
+                "renewing",
+                "expired",
+                "revoked"
+            ]
+        },
+        {
+            "value": "renewing",
+            "label": "Renewing",
+            "label_sk": "Obnovuje sa",
+            "color": "amber",
+            "active": false,
+            "terminal": false,
+            "transitions": [
+                "renewed",
+                "failed"
+            ]
+        },
+        {
+            "value": "renewed",
+            "label": "Renewed",
+            "label_sk": "Obnovený",
+            "color": "green",
+            "active": true,
+            "terminal": false,
+            "transitions": [
+                "renewing",
+                "expired",
+                "revoked"
+            ]
+        },
+        {
+            "value": "failed",
+            "label": "Failed",
+            "label_sk": "Neúspešný",
+            "color": "red",
+            "active": false,
+            "terminal": false,
+            "transitions": [
+                "renewing"
+            ]
+        },
+        {
+            "value": "expired",
+            "label": "Expired",
+            "label_sk": "Po platnosti",
+            "color": "red",
+            "active": false,
+            "terminal": true,
+            "transitions": []
+        },
+        {
+            "value": "revoked",
+            "label": "Revoked",
+            "label_sk": "Zrušený",
+            "color": "red",
+            "active": false,
+            "terminal": true,
+            "transitions": []
+        }
+    ]
+}

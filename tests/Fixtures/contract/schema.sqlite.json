@@ -1,0 +1,208 @@
+{
+    "certificates": {
+        "columns": [
+            {
+                "name": "id",
+                "type": "integer",
+                "nullable": false,
+                "default": null,
+                "auto_increment": true
+            },
+            {
+                "name": "name",
+                "type": "varchar",
+                "nullable": false,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "domain",
+                "type": "varchar",
+                "nullable": false,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "driver",
+                "type": "varchar",
+                "nullable": false,
+                "default": "'kubernetes'",
+                "auto_increment": false
+            },
+            {
+                "name": "status",
+                "type": "varchar",
+                "nullable": false,
+                "default": "'pending'",
+                "auto_increment": false
+            },
+            {
+                "name": "issuer",
+                "type": "varchar",
+                "nullable": true,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "serial",
+                "type": "varchar",
+                "nullable": true,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "fingerprint",
+                "type": "varchar",
+                "nullable": true,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "certifiable_type",
+                "type": "varchar",
+                "nullable": true,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "certifiable_id",
+                "type": "integer",
+                "nullable": true,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "issued_at",
+                "type": "datetime",
+                "nullable": true,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "expires_at",
+                "type": "datetime",
+                "nullable": true,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "last_renewed_at",
+                "type": "datetime",
+                "nullable": true,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "last_error",
+                "type": "text",
+                "nullable": true,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "meta",
+                "type": "text",
+                "nullable": true,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "created_at",
+                "type": "datetime",
+                "nullable": true,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "updated_at",
+                "type": "datetime",
+                "nullable": true,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "deleted_at",
+                "type": "datetime",
+                "nullable": true,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "domains",
+                "type": "text",
+                "nullable": true,
+                "default": null,
+                "auto_increment": false
+            }
+        ],
+        "indexes": [
+            {
+                "name": "certificates_certifiable_type_certifiable_id_index",
+                "columns": [
+                    "certifiable_type",
+                    "certifiable_id"
+                ],
+                "unique": false,
+                "primary": false
+            },
+            {
+                "name": "certificates_domain_index",
+                "columns": [
+                    "domain"
+                ],
+                "unique": false,
+                "primary": false
+            },
+            {
+                "name": "certificates_driver_index",
+                "columns": [
+                    "driver"
+                ],
+                "unique": false,
+                "primary": false
+            },
+            {
+                "name": "certificates_driver_name_unique",
+                "columns": [
+                    "driver",
+                    "name"
+                ],
+                "unique": true,
+                "primary": false
+            },
+            {
+                "name": "certificates_expires_at_index",
+                "columns": [
+                    "expires_at"
+                ],
+                "unique": false,
+                "primary": false
+            },
+            {
+                "name": "certificates_name_index",
+                "columns": [
+                    "name"
+                ],
+                "unique": false,
+                "primary": false
+            },
+            {
+                "name": "certificates_status_index",
+                "columns": [
+                    "status"
+                ],
+                "unique": false,
+                "primary": false
+            },
+            {
+                "name": "primary",
+                "columns": [
+                    "id"
+                ],
+                "unique": true,
+                "primary": true
+            }
+        ],
+        "foreign_keys": []
+    }
+}

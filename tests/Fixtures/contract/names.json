@@ -1,0 +1,358 @@
+{
+    "names": [
+        {
+            "prefix": null,
+            "names": [
+                {
+                    "domain": "example.com",
+                    "name": "generated-tls-example-com"
+                },
+                {
+                    "domain": "App.Example.COM",
+                    "name": "generated-tls-app-example-com"
+                },
+                {
+                    "domain": "  padded.example.com  ",
+                    "name": "generated-tls-padded-example-com"
+                },
+                {
+                    "domain": "*.example.com",
+                    "name": "generated-tls-wildcard-example-com"
+                },
+                {
+                    "domain": "a.b.example.com",
+                    "name": "generated-tls-a-b-example-com"
+                },
+                {
+                    "domain": "a-b.example.com",
+                    "name": "generated-tls-a-b-example-com"
+                },
+                {
+                    "domain": "xn--bcher-kva.example",
+                    "name": "generated-tls-xn--bcher-kva-example"
+                },
+                {
+                    "domain": "under_score.example.com",
+                    "name": "generated-tls-under-score-example-com"
+                },
+                {
+                    "domain": "...dots...",
+                    "name": "generated-tls--dots"
+                },
+                {
+                    "domain": "labellabellabellabellabellabellabellabellabellabellabellabel.xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy.zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz.com",
+                    "name": "generated-tls-labellabellabellabellabellabellabellabellabellabellabellabel-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-d8c30625c3"
+                },
+                {
+                    "domain": "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww.vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv.uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu.ttttttttttttttttttttttttttttttttttttttttttttttttttttttttt.io",
+                    "name": "generated-tls-wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww-vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv-uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu-tttttttttttttttttttttttttttttttttttt-0a0126c6ca"
+                }
+            ]
+        },
+        {
+            "prefix": "",
+            "names": [
+                {
+                    "domain": "example.com",
+                    "name": "example-com"
+                },
+                {
+                    "domain": "App.Example.COM",
+                    "name": "app-example-com"
+                },
+                {
+                    "domain": "  padded.example.com  ",
+                    "name": "padded-example-com"
+                },
+                {
+                    "domain": "*.example.com",
+                    "name": "wildcard-example-com"
+                },
+                {
+                    "domain": "a.b.example.com",
+                    "name": "a-b-example-com"
+                },
+                {
+                    "domain": "a-b.example.com",
+                    "name": "a-b-example-com"
+                },
+                {
+                    "domain": "xn--bcher-kva.example",
+                    "name": "xn--bcher-kva-example"
+                },
+                {
+                    "domain": "under_score.example.com",
+                    "name": "under-score-example-com"
+                },
+                {
+                    "domain": "...dots...",
+                    "name": "dots"
+                },
+                {
+                    "domain": "labellabellabellabellabellabellabellabellabellabellabellabel.xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy.zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz.com",
+                    "name": "labellabellabellabellabellabellabellabellabellabellabellabel-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-599cae7b29"
+                },
+                {
+                    "domain": "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww.vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv.uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu.ttttttttttttttttttttttttttttttttttttttttttttttttttttttttt.io",
+                    "name": "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww-vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv-uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu-ttttttttttttttttttttttttttttttttttttttttttttttttttttttttt-io"
+                }
+            ]
+        },
+        {
+            "prefix": "tls-",
+            "names": [
+                {
+                    "domain": "example.com",
+                    "name": "tls-example-com"
+                },
+                {
+                    "domain": "App.Example.COM",
+                    "name": "tls-app-example-com"
+                },
+                {
+                    "domain": "  padded.example.com  ",
+                    "name": "tls-padded-example-com"
+                },
+                {
+                    "domain": "*.example.com",
+                    "name": "tls-wildcard-example-com"
+                },
+                {
+                    "domain": "a.b.example.com",
+                    "name": "tls-a-b-example-com"
+                },
+                {
+                    "domain": "a-b.example.com",
+                    "name": "tls-a-b-example-com"
+                },
+                {
+                    "domain": "xn--bcher-kva.example",
+                    "name": "tls-xn--bcher-kva-example"
+                },
+                {
+                    "domain": "under_score.example.com",
+                    "name": "tls-under-score-example-com"
+                },
+                {
+                    "domain": "...dots...",
+                    "name": "tls--dots"
+                },
+                {
+                    "domain": "labellabellabellabellabellabellabellabellabellabellabellabel.xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy.zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz.com",
+                    "name": "tls-labellabellabellabellabellabellabellabellabellabellabellabel-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-5196c9b63e"
+                },
+                {
+                    "domain": "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww.vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv.uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu.ttttttttttttttttttttttttttttttttttttttttttttttttttttttttt.io",
+                    "name": "tls-wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww-vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv-uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu-tttttttttttttttttttttttttttttttttttttttttttttt-9c3fa8311a"
+                }
+            ]
+        },
+        {
+            "prefix": "Custom_Prefix.",
+            "names": [
+                {
+                    "domain": "example.com",
+                    "name": "custom-prefix-example-com"
+                },
+                {
+                    "domain": "App.Example.COM",
+                    "name": "custom-prefix-app-example-com"
+                },
+                {
+                    "domain": "  padded.example.com  ",
+                    "name": "custom-prefix-padded-example-com"
+                },
+                {
+                    "domain": "*.example.com",
+                    "name": "custom-prefix-wildcard-example-com"
+                },
+                {
+                    "domain": "a.b.example.com",
+                    "name": "custom-prefix-a-b-example-com"
+                },
+                {
+                    "domain": "a-b.example.com",
+                    "name": "custom-prefix-a-b-example-com"
+                },
+                {
+                    "domain": "xn--bcher-kva.example",
+                    "name": "custom-prefix-xn--bcher-kva-example"
+                },
+                {
+                    "domain": "under_score.example.com",
+                    "name": "custom-prefix-under-score-example-com"
+                },
+                {
+                    "domain": "...dots...",
+                    "name": "custom-prefix-dots"
+                },
+                {
+                    "domain": "labellabellabellabellabellabellabellabellabellabellabellabel.xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy.zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz.com",
+                    "name": "custom-prefix-labellabellabellabellabellabellabellabellabellabellabellabel-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz-e552ef7d94"
+                },
+                {
+                    "domain": "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww.vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv.uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu.ttttttttttttttttttttttttttttttttttttttttttttttttttttttttt.io",
+                    "name": "custom-prefix-wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww-vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv-uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu-tttttttttttttttttttttttttttttttttttt-d59e579459"
+                }
+            ]
+        }
+    ],
+    "domains": [
+        {
+            "domain": "example.com",
+            "valid": true,
+            "valid_without_wildcard": true
+        },
+        {
+            "domain": "sub.example.com",
+            "valid": true,
+            "valid_without_wildcard": true
+        },
+        {
+            "domain": "*.example.com",
+            "valid": true,
+            "valid_without_wildcard": false
+        },
+        {
+            "domain": "*.com",
+            "valid": false,
+            "valid_without_wildcard": false
+        },
+        {
+            "domain": "localhost",
+            "valid": false,
+            "valid_without_wildcard": false
+        },
+        {
+            "domain": "example",
+            "valid": false,
+            "valid_without_wildcard": false
+        },
+        {
+            "domain": "example.123",
+            "valid": false,
+            "valid_without_wildcard": false
+        },
+        {
+            "domain": "example.c0m",
+            "valid": true,
+            "valid_without_wildcard": true
+        },
+        {
+            "domain": "-bad.example.com",
+            "valid": false,
+            "valid_without_wildcard": false
+        },
+        {
+            "domain": "bad-.example.com",
+            "valid": false,
+            "valid_without_wildcard": false
+        },
+        {
+            "domain": "ex ample.com",
+            "valid": false,
+            "valid_without_wildcard": false
+        },
+        {
+            "domain": "https://example.com",
+            "valid": false,
+            "valid_without_wildcard": false
+        },
+        {
+            "domain": "example.com/",
+            "valid": false,
+            "valid_without_wildcard": false
+        },
+        {
+            "domain": "example.com.",
+            "valid": false,
+            "valid_without_wildcard": false
+        },
+        {
+            "domain": "exa:mple.com",
+            "valid": false,
+            "valid_without_wildcard": false
+        },
+        {
+            "domain": "",
+            "valid": false,
+            "valid_without_wildcard": false
+        },
+        {
+            "domain": "*.*.example.com",
+            "valid": false,
+            "valid_without_wildcard": false
+        },
+        {
+            "domain": "a..b.com",
+            "valid": false,
+            "valid_without_wildcard": false
+        },
+        {
+            "domain": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com",
+            "valid": true,
+            "valid_without_wildcard": true
+        },
+        {
+            "domain": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com",
+            "valid": false,
+            "valid_without_wildcard": false
+        },
+        {
+            "domain": "UPPER.Example.COM",
+            "valid": true,
+            "valid_without_wildcard": true
+        },
+        {
+            "domain": "xn--bcher-kva.example",
+            "valid": true,
+            "valid_without_wildcard": true
+        },
+        {
+            "domain": "under_score.com",
+            "valid": false,
+            "valid_without_wildcard": false
+        },
+        {
+            "domain": "1.2.3.4",
+            "valid": false,
+            "valid_without_wildcard": false
+        },
+        {
+            "domain": "čaj.sk",
+            "valid": false,
+            "valid_without_wildcard": false
+        },
+        {
+            "domain": "*.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+            "valid": true,
+            "valid_without_wildcard": false
+        }
+    ],
+    "challenges": [
+        {
+            "domain": "example.com",
+            "token": "tok-1_x",
+            "key_authorization": "tok-1_x.thumbprint",
+            "http_path": "/.well-known/acme-challenge/tok-1_x",
+            "dns_record_name": "_acme-challenge.example.com",
+            "dns_record_value": "wmgO3MQEgzW5u87HH5BAl6_rYrVqKGdZYiNwTBn2e0Y"
+        },
+        {
+            "domain": "*.example.com",
+            "token": "AbC",
+            "key_authorization": "AbC.thumbprint",
+            "http_path": "/.well-known/acme-challenge/AbC",
+            "dns_record_name": "_acme-challenge.example.com",
+            "dns_record_value": "-cNe9O1VyjN3JKOZLJo_QMj8Wlvp39FaOQxsxjYRBOY"
+        },
+        {
+            "domain": "*.*.weird.example",
+            "token": "z",
+            "key_authorization": "z.thumbprint",
+            "http_path": "/.well-known/acme-challenge/z",
+            "dns_record_name": "_acme-challenge.weird.example",
+            "dns_record_value": "t1_NUJZKkpaW8fpwjxMtV1Q7Y8yd0ITp9l4AnipOpm4"
+        }
+    ]
+}

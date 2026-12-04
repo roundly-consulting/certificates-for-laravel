@@ -1,0 +1,656 @@
+{
+    "now": "2026-10-02T08:00:00Z",
+    "certificates": {
+        "healthy": {
+            "status": "issued",
+            "expires_in_days": 90,
+            "plus_hours": 3
+        },
+        "boundary-warning": {
+            "status": "renewed",
+            "expires_in_days": 30,
+            "plus_hours": 3
+        },
+        "warning": {
+            "status": "issued",
+            "expires_in_days": 10,
+            "plus_hours": 3
+        },
+        "one-day": {
+            "status": "issued",
+            "expires_in_days": 1,
+            "plus_hours": 3
+        },
+        "today": {
+            "status": "issued",
+            "expires_in_days": 0,
+            "plus_hours": 3
+        },
+        "lapsed": {
+            "status": "issued",
+            "expires_in_days": -2,
+            "plus_hours": 3
+        },
+        "expired": {
+            "status": "expired",
+            "expires_in_days": 40,
+            "plus_hours": 3
+        },
+        "failed": {
+            "status": "failed",
+            "expires_in_days": 40,
+            "plus_hours": 3
+        },
+        "revoked": {
+            "status": "revoked",
+            "expires_in_days": 40,
+            "plus_hours": 3
+        },
+        "no-expiry": {
+            "status": "issued",
+            "expires_in_days": null,
+            "plus_hours": 3
+        },
+        "pending": {
+            "status": "pending",
+            "expires_in_days": 5,
+            "plus_hours": 3
+        },
+        "renewing-lapsed": {
+            "status": "renewing",
+            "expires_in_days": -1,
+            "plus_hours": 3
+        }
+    },
+    "results": [
+        {
+            "locale": "en",
+            "certificate": "healthy",
+            "status": "ok",
+            "message": "The certificate for healthy.example.com is healthy (90 days until expiry).",
+            "meta": {
+                "certificate_id": "healthy",
+                "domain": "healthy.example.com",
+                "driver": "array",
+                "status": "issued",
+                "days_until_expiry": 90,
+                "expires_at": "2026-12-31T11:00:00+00:00",
+                "band": "ok"
+            }
+        },
+        {
+            "locale": "en",
+            "certificate": "boundary-warning",
+            "status": "warning",
+            "message": "The certificate for boundary-warning.example.com expires in 30 days.",
+            "meta": {
+                "certificate_id": "boundary-warning",
+                "domain": "boundary-warning.example.com",
+                "driver": "array",
+                "status": "renewed",
+                "days_until_expiry": 30,
+                "expires_at": "2026-11-01T11:00:00+00:00",
+                "band": "warning"
+            }
+        },
+        {
+            "locale": "en",
+            "certificate": "warning",
+            "status": "warning",
+            "message": "The certificate for warning.example.com expires in 10 days.",
+            "meta": {
+                "certificate_id": "warning",
+                "domain": "warning.example.com",
+                "driver": "array",
+                "status": "issued",
+                "days_until_expiry": 10,
+                "expires_at": "2026-10-12T11:00:00+00:00",
+                "band": "warning"
+            }
+        },
+        {
+            "locale": "en",
+            "certificate": "one-day",
+            "status": "failed",
+            "message": "The certificate for one-day.example.com expires in 1 day — renew it to avoid an outage.",
+            "meta": {
+                "certificate_id": "one-day",
+                "domain": "one-day.example.com",
+                "driver": "array",
+                "status": "issued",
+                "days_until_expiry": 1,
+                "expires_at": "2026-10-03T11:00:00+00:00",
+                "band": "critical"
+            }
+        },
+        {
+            "locale": "en",
+            "certificate": "today",
+            "status": "failed",
+            "message": "The certificate for today.example.com expires in 0 days — renew it to avoid an outage.",
+            "meta": {
+                "certificate_id": "today",
+                "domain": "today.example.com",
+                "driver": "array",
+                "status": "issued",
+                "days_until_expiry": 0,
+                "expires_at": "2026-10-02T11:00:00+00:00",
+                "band": "critical"
+            }
+        },
+        {
+            "locale": "en",
+            "certificate": "lapsed",
+            "status": "failed",
+            "message": "The certificate for lapsed.example.com has expired or is no longer valid.",
+            "meta": {
+                "certificate_id": "lapsed",
+                "domain": "lapsed.example.com",
+                "driver": "array",
+                "status": "issued",
+                "days_until_expiry": -2,
+                "expires_at": "2026-09-30T11:00:00+00:00",
+                "band": "critical"
+            }
+        },
+        {
+            "locale": "en",
+            "certificate": "expired",
+            "status": "failed",
+            "message": "The certificate for expired.example.com has expired or is no longer valid.",
+            "meta": {
+                "certificate_id": "expired",
+                "domain": "expired.example.com",
+                "driver": "array",
+                "status": "expired",
+                "days_until_expiry": 40,
+                "expires_at": "2026-11-11T11:00:00+00:00",
+                "band": "critical"
+            }
+        },
+        {
+            "locale": "en",
+            "certificate": "failed",
+            "status": "failed",
+            "message": "The last issuance or renewal of the certificate for failed.example.com failed.",
+            "meta": {
+                "certificate_id": "failed",
+                "domain": "failed.example.com",
+                "driver": "array",
+                "status": "failed",
+                "days_until_expiry": 40,
+                "expires_at": "2026-11-11T11:00:00+00:00",
+                "band": "critical"
+            }
+        },
+        {
+            "locale": "en",
+            "certificate": "revoked",
+            "status": "failed",
+            "message": "The certificate for revoked.example.com has expired or is no longer valid.",
+            "meta": {
+                "certificate_id": "revoked",
+                "domain": "revoked.example.com",
+                "driver": "array",
+                "status": "revoked",
+                "days_until_expiry": 40,
+                "expires_at": "2026-11-11T11:00:00+00:00",
+                "band": "critical"
+            }
+        },
+        {
+            "locale": "en",
+            "certificate": "no-expiry",
+            "status": "skipped",
+            "message": "The certificate could not be resolved for the expiry check.",
+            "meta": {
+                "certificate_id": "no-expiry",
+                "domain": "no-expiry.example.com",
+                "driver": "array",
+                "status": "issued",
+                "days_until_expiry": null,
+                "expires_at": null
+            }
+        },
+        {
+            "locale": "en",
+            "certificate": "pending",
+            "status": "failed",
+            "message": "The certificate for pending.example.com expires in 5 days — renew it to avoid an outage.",
+            "meta": {
+                "certificate_id": "pending",
+                "domain": "pending.example.com",
+                "driver": "array",
+                "status": "pending",
+                "days_until_expiry": 5,
+                "expires_at": "2026-10-07T11:00:00+00:00",
+                "band": "critical"
+            }
+        },
+        {
+            "locale": "en",
+            "certificate": "renewing-lapsed",
+            "status": "failed",
+            "message": "The certificate for renewing-lapsed.example.com has expired or is no longer valid.",
+            "meta": {
+                "certificate_id": "renewing-lapsed",
+                "domain": "renewing-lapsed.example.com",
+                "driver": "array",
+                "status": "renewing",
+                "days_until_expiry": -1,
+                "expires_at": "2026-10-01T11:00:00+00:00",
+                "band": "critical"
+            }
+        },
+        {
+            "locale": "en",
+            "certificate": "missing",
+            "status": "skipped",
+            "message": "The certificate could not be resolved for the expiry check.",
+            "meta": {
+                "certificate_id": 999999
+            }
+        },
+        {
+            "locale": "en",
+            "certificate": "warning-narrowed",
+            "status": "ok",
+            "message": "The certificate for warning.example.com is healthy (10 days until expiry).",
+            "meta": {
+                "certificate_id": "warning",
+                "domain": "warning.example.com",
+                "driver": "array",
+                "status": "issued",
+                "days_until_expiry": 10,
+                "expires_at": "2026-10-12T11:00:00+00:00",
+                "band": "ok"
+            }
+        },
+        {
+            "locale": "sk",
+            "certificate": "healthy",
+            "status": "ok",
+            "message": "Certifikát pre healthy.example.com je v poriadku (platnosť vyprší o 90 dní).",
+            "meta": {
+                "certificate_id": "healthy",
+                "domain": "healthy.example.com",
+                "driver": "array",
+                "status": "issued",
+                "days_until_expiry": 90,
+                "expires_at": "2026-12-31T11:00:00+00:00",
+                "band": "ok"
+            }
+        },
+        {
+            "locale": "sk",
+            "certificate": "boundary-warning",
+            "status": "warning",
+            "message": "Platnosť certifikátu pre boundary-warning.example.com vyprší o 30 dní.",
+            "meta": {
+                "certificate_id": "boundary-warning",
+                "domain": "boundary-warning.example.com",
+                "driver": "array",
+                "status": "renewed",
+                "days_until_expiry": 30,
+                "expires_at": "2026-11-01T11:00:00+00:00",
+                "band": "warning"
+            }
+        },
+        {
+            "locale": "sk",
+            "certificate": "warning",
+            "status": "warning",
+            "message": "Platnosť certifikátu pre warning.example.com vyprší o 10 dní.",
+            "meta": {
+                "certificate_id": "warning",
+                "domain": "warning.example.com",
+                "driver": "array",
+                "status": "issued",
+                "days_until_expiry": 10,
+                "expires_at": "2026-10-12T11:00:00+00:00",
+                "band": "warning"
+            }
+        },
+        {
+            "locale": "sk",
+            "certificate": "one-day",
+            "status": "failed",
+            "message": "Platnosť certifikátu pre one-day.example.com vyprší o 1 deň – obnovte ho, aby nedošlo k výpadku.",
+            "meta": {
+                "certificate_id": "one-day",
+                "domain": "one-day.example.com",
+                "driver": "array",
+                "status": "issued",
+                "days_until_expiry": 1,
+                "expires_at": "2026-10-03T11:00:00+00:00",
+                "band": "critical"
+            }
+        },
+        {
+            "locale": "sk",
+            "certificate": "today",
+            "status": "failed",
+            "message": "Platnosť certifikátu pre today.example.com vyprší o 0 dní – obnovte ho, aby nedošlo k výpadku.",
+            "meta": {
+                "certificate_id": "today",
+                "domain": "today.example.com",
+                "driver": "array",
+                "status": "issued",
+                "days_until_expiry": 0,
+                "expires_at": "2026-10-02T11:00:00+00:00",
+                "band": "critical"
+            }
+        },
+        {
+            "locale": "sk",
+            "certificate": "lapsed",
+            "status": "failed",
+            "message": "Platnosť certifikátu pre lapsed.example.com vypršala alebo certifikát už nie je platný.",
+            "meta": {
+                "certificate_id": "lapsed",
+                "domain": "lapsed.example.com",
+                "driver": "array",
+                "status": "issued",
+                "days_until_expiry": -2,
+                "expires_at": "2026-09-30T11:00:00+00:00",
+                "band": "critical"
+            }
+        },
+        {
+            "locale": "sk",
+            "certificate": "expired",
+            "status": "failed",
+            "message": "Platnosť certifikátu pre expired.example.com vypršala alebo certifikát už nie je platný.",
+            "meta": {
+                "certificate_id": "expired",
+                "domain": "expired.example.com",
+                "driver": "array",
+                "status": "expired",
+                "days_until_expiry": 40,
+                "expires_at": "2026-11-11T11:00:00+00:00",
+                "band": "critical"
+            }
+        },
+        {
+            "locale": "sk",
+            "certificate": "failed",
+            "status": "failed",
+            "message": "Posledné vydanie alebo obnovenie certifikátu pre failed.example.com zlyhalo.",
+            "meta": {
+                "certificate_id": "failed",
+                "domain": "failed.example.com",
+                "driver": "array",
+                "status": "failed",
+                "days_until_expiry": 40,
+                "expires_at": "2026-11-11T11:00:00+00:00",
+                "band": "critical"
+            }
+        },
+        {
+            "locale": "sk",
+            "certificate": "revoked",
+            "status": "failed",
+            "message": "Platnosť certifikátu pre revoked.example.com vypršala alebo certifikát už nie je platný.",
+            "meta": {
+                "certificate_id": "revoked",
+                "domain": "revoked.example.com",
+                "driver": "array",
+                "status": "revoked",
+                "days_until_expiry": 40,
+                "expires_at": "2026-11-11T11:00:00+00:00",
+                "band": "critical"
+            }
+        },
+        {
+            "locale": "sk",
+            "certificate": "no-expiry",
+            "status": "skipped",
+            "message": "Certifikát na kontrolu platnosti sa nepodarilo nájsť.",
+            "meta": {
+                "certificate_id": "no-expiry",
+                "domain": "no-expiry.example.com",
+                "driver": "array",
+                "status": "issued",
+                "days_until_expiry": null,
+                "expires_at": null
+            }
+        },
+        {
+            "locale": "sk",
+            "certificate": "pending",
+            "status": "failed",
+            "message": "Platnosť certifikátu pre pending.example.com vyprší o 5 dní – obnovte ho, aby nedošlo k výpadku.",
+            "meta": {
+                "certificate_id": "pending",
+                "domain": "pending.example.com",
+                "driver": "array",
+                "status": "pending",
+                "days_until_expiry": 5,
+                "expires_at": "2026-10-07T11:00:00+00:00",
+                "band": "critical"
+            }
+        },
+        {
+            "locale": "sk",
+            "certificate": "renewing-lapsed",
+            "status": "failed",
+            "message": "Platnosť certifikátu pre renewing-lapsed.example.com vypršala alebo certifikát už nie je platný.",
+            "meta": {
+                "certificate_id": "renewing-lapsed",
+                "domain": "renewing-lapsed.example.com",
+                "driver": "array",
+                "status": "renewing",
+                "days_until_expiry": -1,
+                "expires_at": "2026-10-01T11:00:00+00:00",
+                "band": "critical"
+            }
+        },
+        {
+            "locale": "sk",
+            "certificate": "missing",
+            "status": "skipped",
+            "message": "Certifikát na kontrolu platnosti sa nepodarilo nájsť.",
+            "meta": {
+                "certificate_id": 999999
+            }
+        },
+        {
+            "locale": "sk",
+            "certificate": "warning-narrowed",
+            "status": "ok",
+            "message": "Certifikát pre warning.example.com je v poriadku (platnosť vyprší o 10 dní).",
+            "meta": {
+                "certificate_id": "warning",
+                "domain": "warning.example.com",
+                "driver": "array",
+                "status": "issued",
+                "days_until_expiry": 10,
+                "expires_at": "2026-10-12T11:00:00+00:00",
+                "band": "ok"
+            }
+        }
+    ],
+    "registry": [
+        {
+            "locale": "en",
+            "status": "failed",
+            "message": "6 certificates are expired, failed or within the critical expiry window.",
+            "meta": {
+                "band": "registry",
+                "warning_days": 30,
+                "affected": [
+                    {
+                        "certificate_id": "lapsed",
+                        "domain": "lapsed.example.com",
+                        "driver": "array",
+                        "status": "issued",
+                        "days_until_expiry": -2,
+                        "expires_at": "2026-09-30T11:00:00+00:00",
+                        "band": "critical"
+                    },
+                    {
+                        "certificate_id": "renewing-lapsed",
+                        "domain": "renewing-lapsed.example.com",
+                        "driver": "array",
+                        "status": "renewing",
+                        "days_until_expiry": -1,
+                        "expires_at": "2026-10-01T11:00:00+00:00",
+                        "band": "critical"
+                    },
+                    {
+                        "certificate_id": "today",
+                        "domain": "today.example.com",
+                        "driver": "array",
+                        "status": "issued",
+                        "days_until_expiry": 0,
+                        "expires_at": "2026-10-02T11:00:00+00:00",
+                        "band": "critical"
+                    },
+                    {
+                        "certificate_id": "one-day",
+                        "domain": "one-day.example.com",
+                        "driver": "array",
+                        "status": "issued",
+                        "days_until_expiry": 1,
+                        "expires_at": "2026-10-03T11:00:00+00:00",
+                        "band": "critical"
+                    },
+                    {
+                        "certificate_id": "warning",
+                        "domain": "warning.example.com",
+                        "driver": "array",
+                        "status": "issued",
+                        "days_until_expiry": 10,
+                        "expires_at": "2026-10-12T11:00:00+00:00",
+                        "band": "warning"
+                    },
+                    {
+                        "certificate_id": "expired",
+                        "domain": "expired.example.com",
+                        "driver": "array",
+                        "status": "expired",
+                        "days_until_expiry": 40,
+                        "expires_at": "2026-11-11T11:00:00+00:00",
+                        "band": "critical"
+                    },
+                    {
+                        "certificate_id": "failed",
+                        "domain": "failed.example.com",
+                        "driver": "array",
+                        "status": "failed",
+                        "days_until_expiry": 40,
+                        "expires_at": "2026-11-11T11:00:00+00:00",
+                        "band": "critical"
+                    }
+                ]
+            }
+        },
+        {
+            "locale": "sk",
+            "status": "failed",
+            "message": "6 certifikátov je po platnosti, v stave zlyhania alebo v kritickom období pred vypršaním platnosti.",
+            "meta": {
+                "band": "registry",
+                "warning_days": 30,
+                "affected": [
+                    {
+                        "certificate_id": "lapsed",
+                        "domain": "lapsed.example.com",
+                        "driver": "array",
+                        "status": "issued",
+                        "days_until_expiry": -2,
+                        "expires_at": "2026-09-30T11:00:00+00:00",
+                        "band": "critical"
+                    },
+                    {
+                        "certificate_id": "renewing-lapsed",
+                        "domain": "renewing-lapsed.example.com",
+                        "driver": "array",
+                        "status": "renewing",
+                        "days_until_expiry": -1,
+                        "expires_at": "2026-10-01T11:00:00+00:00",
+                        "band": "critical"
+                    },
+                    {
+                        "certificate_id": "today",
+                        "domain": "today.example.com",
+                        "driver": "array",
+                        "status": "issued",
+                        "days_until_expiry": 0,
+                        "expires_at": "2026-10-02T11:00:00+00:00",
+                        "band": "critical"
+                    },
+                    {
+                        "certificate_id": "one-day",
+                        "domain": "one-day.example.com",
+                        "driver": "array",
+                        "status": "issued",
+                        "days_until_expiry": 1,
+                        "expires_at": "2026-10-03T11:00:00+00:00",
+                        "band": "critical"
+                    },
+                    {
+                        "certificate_id": "warning",
+                        "domain": "warning.example.com",
+                        "driver": "array",
+                        "status": "issued",
+                        "days_until_expiry": 10,
+                        "expires_at": "2026-10-12T11:00:00+00:00",
+                        "band": "warning"
+                    },
+                    {
+                        "certificate_id": "expired",
+                        "domain": "expired.example.com",
+                        "driver": "array",
+                        "status": "expired",
+                        "days_until_expiry": 40,
+                        "expires_at": "2026-11-11T11:00:00+00:00",
+                        "band": "critical"
+                    },
+                    {
+                        "certificate_id": "failed",
+                        "domain": "failed.example.com",
+                        "driver": "array",
+                        "status": "failed",
+                        "days_until_expiry": 40,
+                        "expires_at": "2026-11-11T11:00:00+00:00",
+                        "band": "critical"
+                    }
+                ]
+            }
+        },
+        {
+            "locale": "en",
+            "case": "warning-only",
+            "status": "warning",
+            "message": "The certificate for warning.example.com expires in 10 days.",
+            "meta": {
+                "certificate_id": "warning",
+                "domain": "warning.example.com",
+                "driver": "array",
+                "status": "issued",
+                "days_until_expiry": 10,
+                "expires_at": "2026-10-12T11:00:00+00:00",
+                "band": "warning",
+                "affected": [
+                    {
+                        "certificate_id": "warning",
+                        "domain": "warning.example.com",
+                        "driver": "array",
+                        "status": "issued",
+                        "days_until_expiry": 10,
+                        "expires_at": "2026-10-12T11:00:00+00:00",
+                        "band": "warning"
+                    }
+                ]
+            }
+        },
+        {
+            "locale": "en",
+            "case": "empty",
+            "status": "ok",
+            "message": "No certificate is expired, failed or within the critical expiry window.",
+            "meta": []
+        }
+    ]
+}

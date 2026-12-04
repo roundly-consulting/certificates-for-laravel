@@ -1,0 +1,550 @@
+{
+    "now": "2026-10-02T08:00:00Z",
+    "statuses": [
+        {
+            "name": "ready",
+            "http_status": 200,
+            "body": {
+                "spec": {
+                    "issuerRef": {
+                        "name": "letsencrypt-prod"
+                    }
+                },
+                "status": {
+                    "notAfter": "2030-01-01T00:00:00Z",
+                    "conditions": [
+                        {
+                            "type": "Ready",
+                            "status": "True"
+                        }
+                    ]
+                }
+            },
+            "status": "issued",
+            "expires_at": "2030-01-01T00:00:00Z",
+            "issuer": "letsencrypt-prod"
+        },
+        {
+            "name": "ready-lapsed",
+            "http_status": 200,
+            "body": {
+                "status": {
+                    "notAfter": "2026-10-01T00:00:00Z",
+                    "conditions": [
+                        {
+                            "type": "Ready",
+                            "status": "True"
+                        }
+                    ]
+                }
+            },
+            "status": "expired",
+            "expires_at": "2026-10-01T00:00:00Z",
+            "issuer": null
+        },
+        {
+            "name": "issuing",
+            "http_status": 200,
+            "body": {
+                "status": {
+                    "conditions": [
+                        {
+                            "type": "Ready",
+                            "status": "False"
+                        },
+                        {
+                            "type": "Issuing",
+                            "status": "True"
+                        }
+                    ]
+                }
+            },
+            "status": "pending",
+            "expires_at": null,
+            "issuer": null
+        },
+        {
+            "name": "issuing-failed",
+            "http_status": 200,
+            "body": {
+                "status": {
+                    "conditions": [
+                        {
+                            "type": "Ready",
+                            "status": "False"
+                        },
+                        {
+                            "type": "Issuing",
+                            "status": "False",
+                            "reason": "Failed"
+                        }
+                    ]
+                }
+            },
+            "status": "failed",
+            "expires_at": null,
+            "issuer": null
+        },
+        {
+            "name": "last-failure",
+            "http_status": 200,
+            "body": {
+                "status": {
+                    "lastFailureTime": "2026-09-28T10:00:00Z",
+                    "conditions": [
+                        {
+                            "type": "Ready",
+                            "status": "False"
+                        }
+                    ]
+                }
+            },
+            "status": "failed",
+            "expires_at": null,
+            "issuer": null
+        },
+        {
+            "name": "not-ready-lapsed",
+            "http_status": 200,
+            "body": {
+                "status": {
+                    "notAfter": "2026-09-01T00:00:00+02:00",
+                    "conditions": [
+                        {
+                            "type": "Ready",
+                            "status": "False"
+                        }
+                    ]
+                }
+            },
+            "status": "expired",
+            "expires_at": "2026-08-31T22:00:00Z",
+            "issuer": null
+        },
+        {
+            "name": "not-ready",
+            "http_status": 200,
+            "body": {
+                "status": {
+                    "notAfter": "2030-01-01T00:00:00Z",
+                    "conditions": [
+                        {
+                            "type": "Ready",
+                            "status": "False"
+                        }
+                    ]
+                }
+            },
+            "status": "pending",
+            "expires_at": "2030-01-01T00:00:00Z",
+            "issuer": null
+        },
+        {
+            "name": "no-status",
+            "http_status": 200,
+            "body": {
+                "spec": {
+                    "issuerRef": {
+                        "name": 123
+                    }
+                }
+            },
+            "status": "pending",
+            "expires_at": null,
+            "issuer": "123"
+        },
+        {
+            "name": "empty-status",
+            "http_status": 200,
+            "body": {
+                "status": []
+            },
+            "status": "pending",
+            "expires_at": null,
+            "issuer": null
+        },
+        {
+            "name": "conditions-not-a-list",
+            "http_status": 200,
+            "body": {
+                "status": {
+                    "conditions": "Ready"
+                }
+            },
+            "status": "pending",
+            "expires_at": null,
+            "issuer": null
+        },
+        {
+            "name": "missing",
+            "http_status": 404,
+            "body": {
+                "kind": "Status",
+                "code": 404
+            },
+            "status": "pending",
+            "expires_at": null,
+            "issuer": null
+        }
+    ],
+    "listed": [
+        {
+            "name": "one",
+            "domain": "a.com"
+        },
+        {
+            "name": "two",
+            "domain": "cn.com"
+        }
+    ],
+    "writes": [
+        {
+            "name": "create",
+            "secret": "generated-tls-a-com",
+            "domains": [
+                "a.com",
+                "www.a.com",
+                "a.com"
+            ],
+            "current": null,
+            "requests": [
+                {
+                    "method": "POST",
+                    "url": "https://k8s.test/apis/networking.k8s.io/v1/namespaces/apps/ingresses",
+                    "content_type": "application/json",
+                    "body": {
+                        "apiVersion": "networking.k8s.io/v1",
+                        "kind": "Ingress",
+                        "metadata": {
+                            "name": "app-ingress",
+                            "namespace": "apps",
+                            "annotations": {
+                                "kubernetes.io/ingress.class": "nginx",
+                                "cert-manager.io/cluster-issuer": "letsencrypt"
+                            }
+                        },
+                        "spec": {
+                            "tls": [
+                                {
+                                    "hosts": [
+                                        "a.com",
+                                        "www.a.com",
+                                        "a.com"
+                                    ],
+                                    "secretName": "generated-tls-a-com"
+                                }
+                            ],
+                            "rules": [
+                                {
+                                    "host": "a.com",
+                                    "http": {
+                                        "paths": [
+                                            {
+                                                "path": "/",
+                                                "pathType": "Prefix",
+                                                "backend": {
+                                                    "service": {
+                                                        "name": "app-service",
+                                                        "port": {
+                                                            "number": 8080
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "host": "www.a.com",
+                                    "http": {
+                                        "paths": [
+                                            {
+                                                "path": "/",
+                                                "pathType": "Prefix",
+                                                "backend": {
+                                                    "service": {
+                                                        "name": "app-service",
+                                                        "port": {
+                                                            "number": 8080
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "add-hosts",
+            "secret": "generated-tls-a-com",
+            "domains": [
+                "a.com",
+                "b.a.com"
+            ],
+            "current": {
+                "apiVersion": "networking.k8s.io/v1",
+                "kind": "Ingress",
+                "metadata": {
+                    "name": "app-ingress",
+                    "namespace": "apps",
+                    "resourceVersion": "41"
+                },
+                "spec": {
+                    "tls": [
+                        {
+                            "hosts": [
+                                "old.com"
+                            ],
+                            "secretName": "generated-tls-old-com"
+                        },
+                        {
+                            "hosts": [
+                                "a.com"
+                            ],
+                            "secretName": "generated-tls-a-com"
+                        }
+                    ],
+                    "rules": [
+                        {
+                            "host": "a.com",
+                            "http": {
+                                "paths": [
+                                    {
+                                        "path": "/custom"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                }
+            },
+            "requests": [
+                {
+                    "method": "PATCH",
+                    "url": "https://k8s.test/apis/networking.k8s.io/v1/namespaces/apps/ingresses/app-ingress",
+                    "content_type": "application/merge-patch+json",
+                    "body": {
+                        "apiVersion": "networking.k8s.io/v1",
+                        "kind": "Ingress",
+                        "metadata": {
+                            "name": "app-ingress",
+                            "namespace": "apps",
+                            "resourceVersion": "41"
+                        },
+                        "spec": {
+                            "tls": [
+                                {
+                                    "hosts": [
+                                        "old.com"
+                                    ],
+                                    "secretName": "generated-tls-old-com"
+                                },
+                                {
+                                    "hosts": [
+                                        "a.com",
+                                        "b.a.com"
+                                    ],
+                                    "secretName": "generated-tls-a-com"
+                                }
+                            ],
+                            "rules": [
+                                {
+                                    "host": "a.com",
+                                    "http": {
+                                        "paths": [
+                                            {
+                                                "path": "/custom"
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "host": "b.a.com",
+                                    "http": {
+                                        "paths": [
+                                            {
+                                                "path": "/",
+                                                "pathType": "Prefix",
+                                                "backend": {
+                                                    "service": {
+                                                        "name": "app-service",
+                                                        "port": {
+                                                            "number": 8080
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "unchanged",
+            "secret": "generated-tls-a-com",
+            "domains": [
+                "a.com"
+            ],
+            "current": {
+                "apiVersion": "networking.k8s.io/v1",
+                "kind": "Ingress",
+                "metadata": {
+                    "name": "app-ingress",
+                    "namespace": "apps",
+                    "resourceVersion": "41"
+                },
+                "spec": {
+                    "tls": [
+                        {
+                            "hosts": [
+                                "old.com"
+                            ],
+                            "secretName": "generated-tls-old-com"
+                        },
+                        {
+                            "hosts": [
+                                "a.com"
+                            ],
+                            "secretName": "generated-tls-a-com"
+                        }
+                    ],
+                    "rules": [
+                        {
+                            "host": "a.com",
+                            "http": {
+                                "paths": [
+                                    {
+                                        "path": "/custom"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                }
+            },
+            "requests": []
+        },
+        {
+            "name": "new-entry",
+            "secret": "generated-tls-c-com",
+            "domains": [
+                "c.com"
+            ],
+            "current": {
+                "apiVersion": "networking.k8s.io/v1",
+                "kind": "Ingress",
+                "metadata": {
+                    "name": "app-ingress",
+                    "namespace": "apps",
+                    "resourceVersion": "41"
+                },
+                "spec": {
+                    "tls": [
+                        {
+                            "hosts": [
+                                "old.com"
+                            ],
+                            "secretName": "generated-tls-old-com"
+                        },
+                        {
+                            "hosts": [
+                                "a.com"
+                            ],
+                            "secretName": "generated-tls-a-com"
+                        }
+                    ],
+                    "rules": [
+                        {
+                            "host": "a.com",
+                            "http": {
+                                "paths": [
+                                    {
+                                        "path": "/custom"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                }
+            },
+            "requests": [
+                {
+                    "method": "PATCH",
+                    "url": "https://k8s.test/apis/networking.k8s.io/v1/namespaces/apps/ingresses/app-ingress",
+                    "content_type": "application/merge-patch+json",
+                    "body": {
+                        "apiVersion": "networking.k8s.io/v1",
+                        "kind": "Ingress",
+                        "metadata": {
+                            "name": "app-ingress",
+                            "namespace": "apps",
+                            "resourceVersion": "41"
+                        },
+                        "spec": {
+                            "tls": [
+                                {
+                                    "hosts": [
+                                        "old.com"
+                                    ],
+                                    "secretName": "generated-tls-old-com"
+                                },
+                                {
+                                    "hosts": [
+                                        "a.com"
+                                    ],
+                                    "secretName": "generated-tls-a-com"
+                                },
+                                {
+                                    "hosts": [
+                                        "c.com"
+                                    ],
+                                    "secretName": "generated-tls-c-com"
+                                }
+                            ],
+                            "rules": [
+                                {
+                                    "host": "a.com",
+                                    "http": {
+                                        "paths": [
+                                            {
+                                                "path": "/custom"
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "host": "c.com",
+                                    "http": {
+                                        "paths": [
+                                            {
+                                                "path": "/",
+                                                "pathType": "Prefix",
+                                                "backend": {
+                                                    "service": {
+                                                        "name": "app-service",
+                                                        "port": {
+                                                            "number": 8080
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}
