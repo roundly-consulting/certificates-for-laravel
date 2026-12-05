@@ -26,9 +26,10 @@ return new class extends Migration
             $table->string('serial')->nullable();
             $table->string('fingerprint')->nullable();
             $table->morphKey('certifiable', $keyType, nullable: true);
-            $table->timestamp('issued_at')->nullable();
-            $table->timestamp('expires_at')->nullable()->index();
-            $table->timestamp('last_renewed_at')->nullable();
+            // dateTime, not timestamp: MySQL's TIMESTAMP ends in 2038, before many expiries.
+            $table->dateTime('issued_at')->nullable();
+            $table->dateTime('expires_at')->nullable()->index();
+            $table->dateTime('last_renewed_at')->nullable();
             $table->text('last_error')->nullable();
             $table->jsonb('meta')->nullable();
             $table->timestamps();

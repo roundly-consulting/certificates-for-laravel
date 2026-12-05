@@ -60,10 +60,10 @@ it('never auto-loads its migrations — the host must publish them', function ()
     expect($registered)->not->toContain(realpath(__DIR__.'/../../database/migrations'));
 });
 
-it('publishes both migrations timestamp-injected, create before alter', function (): void {
+it('publishes every migration timestamp-injected, create before alter', function (): void {
     $paths = ServiceProvider::pathsToPublish(CertificatesServiceProvider::class, 'certificates-migrations');
 
-    expect($paths)->toHaveCount(2);
+    expect($paths)->toHaveCount(3);
 
     $sources = array_map(basename(...), array_keys($paths));
     $targets = array_map(basename(...), array_values($paths));
@@ -71,6 +71,7 @@ it('publishes both migrations timestamp-injected, create before alter', function
     expect($sources)->toBe([
         '0001_01_01_000000_create_certificates_table.php',
         '0001_01_01_000100_add_domains_to_certificates_table.php',
+        '0001_01_01_000200_widen_certificate_dates.php',
     ]);
 
     foreach (array_values($paths) as $target) {
@@ -78,7 +79,8 @@ it('publishes both migrations timestamp-injected, create before alter', function
     }
 
     expect($targets[0])->toMatch('/^\d{4}_\d{2}_\d{2}_\d{6}_create_certificates_table\.php$/')
-        ->and($targets[1])->toMatch('/^\d{4}_\d{2}_\d{2}_\d{6}_add_domains_to_certificates_table\.php$/');
+        ->and($targets[1])->toMatch('/^\d{4}_\d{2}_\d{2}_\d{6}_add_domains_to_certificates_table\.php$/')
+        ->and($targets[2])->toMatch('/^\d{4}_\d{2}_\d{2}_\d{6}_widen_certificate_dates\.php$/');
 
     // The published timestamps step forward one file at a time, so the host's
     // migrator runs the ALTER after the CREATE it depends on.

@@ -55,7 +55,7 @@ it('has a runnable migration order', function () use ($migrations): void {
 /**
  * P — the publish-only guards. The fleet publishes migrations timestamped rather than
  * auto-loading them; doing both runs both copies and dies on a duplicate table (bug #5,
- * on three packages). `count: 2` pins the file count so neither check can pass over an
+ * on three packages). `count: 3` pins the file count so neither check can pass over an
  * empty or relocated directory.
  */
 it('never auto-loads its migrations — the host publishes them', function (): void {
@@ -63,12 +63,12 @@ it('never auto-loads its migrations — the host publishes them', function (): v
 });
 
 it('publishes its migrations timestamp-injected into the host', function (): void {
-    expect(CertificatesServiceProvider::class)->toPublishMigrationsTimestamped('certificates-migrations', 2);
+    expect(CertificatesServiceProvider::class)->toPublishMigrationsTimestamped('certificates-migrations', 3);
 });
 
 /**
  * R — the real-engine proof. This DDL had never met a real engine: the suite ran on
- * SQLite for the package's whole life. `migrations: 2` pins the count, and the
+ * SQLite for the package's whole life. `migrations: 3` pins the count, and the
  * expectation additionally fails a set that "applies cleanly" while creating no tables —
  * an empty `up()` otherwise passes and proves nothing.
  *
@@ -76,7 +76,7 @@ it('publishes its migrations timestamp-injected into the host', function (): voi
  * passing vacuously. On the pgsql leg its skip count must be zero.
  */
 it('applies its migrations on postgres', function () use ($migrations): void {
-    expect($migrations)->toApplyOnConnection('pgsql', migrations: 2);
+    expect($migrations)->toApplyOnConnection('pgsql', migrations: 3);
 })->skip(fn (): bool => ! test()->connectionAvailable('pgsql'), 'no postgres connection available');
 
 /**
