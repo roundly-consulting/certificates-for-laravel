@@ -47,9 +47,15 @@ final class AcmeClient
             throw AcmeException::directoryUnavailable($this->directoryUrl);
         }
 
-        /** @var array<string, string> $body */
         $body = $response->json();
 
+        // A 200 that is no directory (a captive portal, a proxy page) is refused and never
+        // cached, so the next call asks again.
+        if (! is_array($body) || ! is_string($body['newNonce'] ?? null)) {
+            throw AcmeException::directoryUnavailable($this->directoryUrl);
+        }
+
+        /** @var array<string, string> $body */
         return $this->directory = $body;
     }
 
@@ -330,6 +336,8 @@ final class AcmeClient
             'nonce' => $this->nonce ?? $this->newNonce(),
             'url' => $url,
         ];
+        // A nonce is good for one request: the reply's Replay-Nonce, or a fresh fetch, signs the next.
+        $this->nonce = null;
 
         $key = $this->account->load();
 
