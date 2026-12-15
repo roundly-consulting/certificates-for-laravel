@@ -441,13 +441,20 @@ it('matches the kubernetes contract fixture', function (): void {
             ];
         }
 
-        $respond = static fn (Request $request) => Http::response(['items' => [
-            ['metadata' => ['name' => 'one'], 'spec' => ['dnsNames' => ['a.com', 'b.com'], 'commonName' => 'cn.com']],
-            ['metadata' => ['name' => 'two'], 'spec' => ['commonName' => 'cn.com']],
-            ['metadata' => ['name' => 'three'], 'spec' => []],
-            ['spec' => ['dnsNames' => ['x.com']]],
-            ['metadata' => ['name' => 'four'], 'spec' => ['dnsNames' => []]],
-        ]], 200);
+        // Only what the managed Ingress secures is listed: `other-tls` is another app's.
+        $respond = static fn (Request $request) => str_contains($request->url(), '/ingresses/')
+            ? Http::response(['metadata' => ['name' => 'app-ingress'], 'spec' => ['tls' => array_map(
+                static fn (string $name): array => ['secretName' => $name],
+                ['one', 'two', 'three', 'four'],
+            )]], 200)
+            : Http::response(['items' => [
+                ['metadata' => ['name' => 'one'], 'spec' => ['dnsNames' => ['a.com', 'b.com'], 'commonName' => 'cn.com']],
+                ['metadata' => ['name' => 'two'], 'spec' => ['commonName' => 'cn.com']],
+                ['metadata' => ['name' => 'three'], 'spec' => []],
+                ['spec' => ['dnsNames' => ['x.com']]],
+                ['metadata' => ['name' => 'four'], 'spec' => ['dnsNames' => []]],
+                ['metadata' => ['name' => 'other-tls'], 'spec' => ['dnsNames' => ['api.other.com']]],
+            ]], 200);
         $listed = certificatesKubernetes()->get()->map(static fn ($remote): array => ['name' => $remote->name, 'domain' => $remote->domain])->all();
 
         $ingress = 'https://k8s.test/apis/networking.k8s.io/v1/namespaces/apps/ingresses';

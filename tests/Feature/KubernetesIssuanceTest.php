@@ -106,6 +106,10 @@ it('syncs a certificate cert-manager is still issuing as pending, keeping a Requ
     ];
 
     Http::fake([
+        'https://k8s.test/apis/networking.k8s.io/v1/namespaces/apps/ingresses/app-ingress' => Http::response(['spec' => ['tls' => [
+            ['hosts' => ['new.example.com'], 'secretName' => 'generated-tls-new-example-com'],
+            ['hosts' => ['requested.example.com'], 'secretName' => 'generated-tls-requested-example-com'],
+        ]]]),
         'https://k8s.test/apis/cert-manager.io/v1/namespaces/apps/certificates' => Http::response(['items' => [
             $inProgress,
             ['metadata' => ['name' => 'generated-tls-requested-example-com'], 'spec' => ['dnsNames' => ['requested.example.com']]] + ['status' => $inProgress['status']],

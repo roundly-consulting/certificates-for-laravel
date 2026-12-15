@@ -6,6 +6,13 @@ All notable changes to `certificates-for-laravel` are documented in this file. T
 
 ## Unreleased
 
+### Fixed
+
+- The `kubernetes` driver's `get()` (and so `certificates:sync`) lists only the cert-manager
+  Certificates its managed Ingress secures. Another app's Certificate in the same namespace is no
+  longer imported, so renewing it can't add that app's hosts to this Ingress. Rows an earlier sync
+  imported for other apps' certificates are not removed: delete them by hand.
+
 ## 2.0.0 - 2026-11-07
 
 ### Changed

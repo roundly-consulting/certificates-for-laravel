@@ -26,13 +26,21 @@ function provider(): KubernetesProvider
 $certsUrl = 'https://k8s.test/apis/cert-manager.io/v1/namespaces/apps/certificates*';
 $ingressUrl = 'https://k8s.test/apis/networking.k8s.io/v1/namespaces/apps/ingresses*';
 
-it('lists certificates as RemoteCertificate objects', function () use ($certsUrl): void {
+/** The managed Ingress, securing `$secrets`. */
+function managedIngress(string ...$secrets): array
+{
+    return ['spec' => ['tls' => array_map(static fn (string $secret): array => ['secretName' => $secret], $secrets)]];
+}
+
+it('lists certificates as RemoteCertificate objects', function () use ($certsUrl, $ingressUrl): void {
     Http::fake([
+        $ingressUrl => Http::response(managedIngress('generated-tls-a-com', 'generated-tls-b-com', 'broken')),
         $certsUrl => Http::response([
             'items' => [
                 ['metadata' => ['name' => 'generated-tls-a-com'], 'spec' => ['dnsNames' => ['a.com']]],
                 ['metadata' => ['name' => 'generated-tls-b-com'], 'spec' => ['commonName' => 'b.com']],
                 ['metadata' => ['name' => 'broken']], // no domain -> filtered
+                ['metadata' => ['name' => 'other-tls'], 'spec' => ['dnsNames' => ['api.other.com']]], // not ours -> filtered
             ],
         ]),
     ]);
@@ -45,8 +53,8 @@ it('lists certificates as RemoteCertificate objects', function () use ($certsUrl
         ->and($certificates->last()->domain)->toBe('b.com');
 });
 
-it('throws when listing certificates fails', function () use ($certsUrl): void {
-    Http::fake([$certsUrl => Http::response('boom', 500)]);
+it('throws when listing certificates fails', function () use ($certsUrl, $ingressUrl): void {
+    Http::fake([$ingressUrl => Http::response(managedIngress('generated-tls-a-com')), $certsUrl => Http::response('boom', 500)]);
 
     provider()->get();
 })->throws(KubernetesApiException::class);

@@ -59,8 +59,19 @@ final class KubernetesProvider implements CertificateProvider, ProvisionsMultipl
         private readonly string|bool $verify,
     ) {}
 
+    /**
+     * The cert-manager Certificates the managed Ingress secures. ingress-shim names each after its
+     * TLS entry's secretName; any other Certificate in the namespace belongs to someone else and is
+     * never listed (renewing it would route its hosts through this Ingress).
+     */
     public function get(): Collection
     {
+        $managed = $this->managedSecrets();
+
+        if ($managed === []) {
+            return new Collection;
+        }
+
         $response = $this->request()->get($this->certificatesPath());
 
         if ($response->failed()) {
@@ -72,8 +83,32 @@ final class KubernetesProvider implements CertificateProvider, ProvisionsMultipl
 
         return Collection::make($items)
             ->map(fn (array $item): ?RemoteCertificate => $this->mapCertificate($item))
-            ->filter()
+            ->filter(fn (?RemoteCertificate $remote): bool => $remote !== null && in_array($remote->name, $managed, true))
             ->values();
+    }
+
+    /**
+     * The secretNames of the managed Ingress's TLS entries (none when it doesn't exist yet).
+     *
+     * @return list<string>
+     */
+    private function managedSecrets(): array
+    {
+        $tls = $this->fetchIngress()['spec']['tls'] ?? [];
+
+        if (! is_array($tls)) {
+            return [];
+        }
+
+        $names = [];
+
+        foreach ($tls as $entry) {
+            if (is_array($entry) && is_string($entry['secretName'] ?? null)) {
+                $names[] = $entry['secretName'];
+            }
+        }
+
+        return $names;
     }
 
     public function status(string $name, string $domain): CertificateStatusReport

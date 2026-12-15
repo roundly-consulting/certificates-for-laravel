@@ -38,9 +38,13 @@ function clusterCertificate(array $status): void
     ];
 
     Http::fake(function (Request $request) use ($certificate) {
-        return str_ends_with($request->url(), '/certificates')
-            ? Http::response(['items' => [$certificate]])
-            : Http::response($certificate);
+        return match (true) {
+            str_ends_with($request->url(), '/ingresses/app-ingress') => Http::response(['spec' => [
+                'tls' => [['hosts' => ['shop.tenant.com'], 'secretName' => 'generated-tls-shop-tenant-com']],
+            ]]),
+            str_ends_with($request->url(), '/certificates') => Http::response(['items' => [$certificate]]),
+            default => Http::response($certificate),
+        };
     });
 }
 

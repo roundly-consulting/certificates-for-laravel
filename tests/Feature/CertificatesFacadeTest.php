@@ -18,6 +18,9 @@ it('resolves the service, manager, and a kubernetes provider from the container'
 
 it('lists certificates through the facade', function (): void {
     Http::fake([
+        'https://k8s.test/apis/networking.k8s.io/v1/namespaces/apps/ingresses/app-ingress' => Http::response([
+            'spec' => ['tls' => [['hosts' => ['a.com'], 'secretName' => 'generated-tls-a-com']]],
+        ]),
         'https://k8s.test/apis/cert-manager.io/v1/namespaces/apps/certificates*' => Http::response([
             'items' => [
                 ['metadata' => ['name' => 'generated-tls-a-com'], 'spec' => ['dnsNames' => ['a.com']]],

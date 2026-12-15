@@ -30,7 +30,14 @@ it('runs the README usage example on the default driver', function (): void {
 
     Http::fake(function (Request $request) use (&$clusterReady) {
         if (str_contains($request->url(), '/ingresses')) {
-            return $request->method() === 'GET' ? Http::response('not found', 404) : Http::response(['ok' => true], 201);
+            if ($request->method() !== 'GET') {
+                return Http::response(['ok' => true], 201);
+            }
+
+            // The Ingress exists once the issuance created it.
+            return $clusterReady
+                ? Http::response(['spec' => ['tls' => [['hosts' => ['shop.example.com', 'www.shop.example.com'], 'secretName' => 'generated-tls-shop-example-com']]]])
+                : Http::response('not found', 404);
         }
 
         $certificate = [
