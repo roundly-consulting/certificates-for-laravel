@@ -6,12 +6,22 @@ All notable changes to `certificates-for-laravel` are documented in this file. T
 
 ## Unreleased
 
+## 2.1.0 - 2026-12-16
+
 ### Fixed
 
 - The `kubernetes` driver's `get()` (and so `certificates:sync`) lists only the cert-manager
   Certificates its managed Ingress secures. Another app's Certificate in the same namespace is no
   longer imported, so renewing it can't add that app's hosts to this Ingress. Rows an earlier sync
   imported for other apps' certificates are not removed: delete them by hand.
+- Certificate dates past 2038 no longer fail on MySQL. `issued_at`, `expires_at` and
+  `last_renewed_at` are `DATETIME` instead of `TIMESTAMP`; the new migration
+  `0001_01_01_000200_widen_certificate_dates` moves existing MySQL / MariaDB installs (no change on
+  PostgreSQL or SQLite). Publish it with `php artisan vendor:publish --tag="certificates-migrations"`
+  and run `php artisan migrate`.
+- The ACME client refuses a directory reply that is not an ACME directory (a captive portal or proxy
+  page answering 200) instead of caching it, and spends each nonce once, so a request no longer
+  reuses a nonce the server already consumed (`badNonce`).
 
 ## 2.0.0 - 2026-11-07
 
