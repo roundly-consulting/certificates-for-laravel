@@ -10,3 +10,7 @@ paths = [
   '''^tests/Fixtures/contract/[a-z0-9.-]+\.json$''',
   '''^tests/Fixtures/keys/[a-z0-9-]+\.pem$''',
 ]
+# The fake service-account token AboutSectionTest sets to prove the about section never prints it.
+regexes = [
+  '''eyJhbGciOiJSUzI1NiIsImtpZCI6-live''',
+]
